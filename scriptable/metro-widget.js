@@ -59,7 +59,7 @@ function addTrainRow(widget, train) {
   const lineColor = new Color(LINE_COLORS[train.Line] || "#ff6a00");
   const lineText = row.addText(train.Line);
   lineText.textColor = lineColor;
-  lineText.font = Font.boldMonospacedSystemFont(11);
+  lineText.font = Font.menloBoldFont(11);
 
   row.addSpacer(6);
 
@@ -69,7 +69,7 @@ function addTrainRow(widget, train) {
       : train.DestinationName
   );
   dest.textColor = ORANGE;
-  dest.font = Font.monospacedSystemFont(11);
+  dest.font = Font.menloFont(11);
 
   row.addSpacer();
 
@@ -78,7 +78,7 @@ function addTrainRow(widget, train) {
     : `${train.Min}m`;
   const minText = row.addText(minLabel);
   minText.textColor = WHITE;
-  minText.font = Font.boldMonospacedSystemFont(11);
+  minText.font = Font.menloBoldFont(11);
 }
 
 async function buildWidget() {
@@ -88,7 +88,7 @@ async function buildWidget() {
 
   const header = widget.addText("WMATA " + stationCode);
   header.textColor = DIM;
-  header.font = Font.boldMonospacedSystemFont(9);
+  header.font = Font.menloBoldFont(9);
 
   widget.addSpacer(6);
 
@@ -97,14 +97,14 @@ async function buildWidget() {
     if (groups.length === 0) {
       const noTrains = widget.addText("NO TRAINS");
       noTrains.textColor = DIM;
-      noTrains.font = Font.monospacedSystemFont(11);
+      noTrains.font = Font.menloFont(11);
     } else {
       for (let i = 0; i < groups.length; i++) {
         if (i > 0) {
           widget.addSpacer(4);
           const divider = widget.addText("────────────────");
           divider.textColor = new Color("#222222");
-          divider.font = Font.monospacedSystemFont(7);
+          divider.font = Font.menloFont(7);
           widget.addSpacer(2);
         }
         for (const train of groups[i].trains) {
@@ -116,7 +116,7 @@ async function buildWidget() {
   } catch (e) {
     const errText = widget.addText("ERROR: " + e.message);
     errText.textColor = new Color("#cc0000");
-    errText.font = Font.monospacedSystemFont(10);
+    errText.font = Font.menloFont(10);
   }
 
   widget.addSpacer();
@@ -125,7 +125,7 @@ async function buildWidget() {
     "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
   );
   updated.textColor = DIM;
-  updated.font = Font.monospacedSystemFont(7);
+  updated.font = Font.menloFont(7);
 
   return widget;
 }
