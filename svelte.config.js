@@ -5,6 +5,7 @@ export default {
   preprocess: vitePreprocess(),
   kit: {
     adapter: adapter({ fallback: '404.html' }),
-    paths: { base: '/wmata-metro-board' }
+    paths: { base: '/wmata-metro-board' },
+    prerender: { handleHttpError: 'warn' }
   }
 };
