@@ -59,7 +59,7 @@ function addTrainRow(widget, train) {
   const lineColor = new Color(LINE_COLORS[train.Line] || "#ff6a00");
   const lineText = row.addText(train.Line);
   lineText.textColor = lineColor;
-  lineText.font = Font.courierBoldFont(11);
+  lineText.font = Font.boldSystemFont(11);
 
   row.addSpacer(6);
 
@@ -69,7 +69,7 @@ function addTrainRow(widget, train) {
       : train.DestinationName
   );
   dest.textColor = ORANGE;
-  dest.font = Font.courierFont(11);
+  dest.font = Font.systemFont(11);
 
   row.addSpacer();
 
@@ -78,7 +78,7 @@ function addTrainRow(widget, train) {
     : `${train.Min}m`;
   const minText = row.addText(minLabel);
   minText.textColor = WHITE;
-  minText.font = Font.courierBoldFont(11);
+  minText.font = Font.boldSystemFont(11);
 }
 
 async function buildWidget() {
@@ -88,7 +88,7 @@ async function buildWidget() {
 
   const header = widget.addText("WMATA " + stationCode);
   header.textColor = DIM;
-  header.font = Font.courierBoldFont(9);
+  header.font = Font.boldSystemFont(9);
 
   widget.addSpacer(6);
 
@@ -97,14 +97,14 @@ async function buildWidget() {
     if (groups.length === 0) {
       const noTrains = widget.addText("NO TRAINS");
       noTrains.textColor = DIM;
-      noTrains.font = Font.courierFont(11);
+      noTrains.font = Font.systemFont(11);
     } else {
       for (let i = 0; i < groups.length; i++) {
         if (i > 0) {
           widget.addSpacer(4);
           const divider = widget.addText("────────────────");
           divider.textColor = new Color("#222222");
-          divider.font = Font.courierFont(7);
+          divider.font = Font.systemFont(7);
           widget.addSpacer(2);
         }
         for (const train of groups[i].trains) {
@@ -116,7 +116,7 @@ async function buildWidget() {
   } catch (e) {
     const errText = widget.addText("ERROR: " + e.message);
     errText.textColor = new Color("#cc0000");
-    errText.font = Font.courierFont(10);
+    errText.font = Font.systemFont(10);
   }
 
   widget.addSpacer();
@@ -125,7 +125,7 @@ async function buildWidget() {
     "Updated " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
   );
   updated.textColor = DIM;
-  updated.font = Font.courierFont(7);
+  updated.font = Font.systemFont(7);
 
   return widget;
 }
