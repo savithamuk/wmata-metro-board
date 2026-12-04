@@ -9,17 +9,26 @@
   let groups: BoardGroup[] = [];
   let error = '';
   let loading = true;
+  let refreshing = false;
+  let lastUpdated: Date | null = null;
   let interval: ReturnType<typeof setInterval>;
 
-  async function load() {
+  async function load(manual = false) {
     error = '';
+    if (manual) refreshing = true;
     try {
       groups = await fetchPredictions(stationCode, apiKey);
+      lastUpdated = new Date();
     } catch (e) {
       error = e instanceof Error ? e.message : 'Error loading predictions';
     } finally {
       loading = false;
+      refreshing = false;
     }
+  }
+
+  function formatTime(d: Date) {
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
   }
 
   onMount(() => {
@@ -40,7 +49,13 @@
     <span>LINE</span>
     <span>DESTINATION</span>
     <span>MIN</span>
+    <button class="refresh-btn" on:click={() => load(true)} disabled={refreshing} title="Refresh">
+      {refreshing ? '↻' : '⟳'}
+    </button>
   </div>
+  {#if lastUpdated}
+    <div class="updated">UPDATED {formatTime(lastUpdated)}</div>
+  {/if}
 
   {#if loading && groups.length === 0}
     <p class="status">LOADING...</p>
@@ -74,12 +89,32 @@
 
   .board-header {
     display: grid;
-    grid-template-columns: 3rem 1fr 4rem;
+    grid-template-columns: 3rem 1fr 4rem auto;
     gap: 0.5rem;
     padding: 0.4rem 0.75rem;
     font-size: 0.65rem;
     color: var(--dim);
     border-bottom: 1px solid #222;
+    align-items: center;
+  }
+
+  .refresh-btn {
+    background: none;
+    border: none;
+    color: var(--dim);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0 0.25rem;
+    line-height: 1;
+  }
+  .refresh-btn:hover { color: var(--orange); }
+  .refresh-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .updated {
+    padding: 0.2rem 0.75rem;
+    font-size: 0.6rem;
+    color: var(--dim);
+    border-bottom: 1px solid #111;
   }
 
   .train-row {
